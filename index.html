@@ -31,7 +31,7 @@ svg{fill:currentColor;display:block}
 .card.step h3{display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .card.step .body{margin-top:14px}.card.step.closed .body{display:none}
 .card.step .num{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:#2c2c2f;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;letter-spacing:0}
-.card.step.done .num{background:#1db954;color:#000}
+.card.step.done .num,.card.step.seen .num{background:#1db954;color:#000}
 .card.step .tt{flex:1;color:#e5e5ea;font-size:14px;letter-spacing:.3px;text-transform:none}
 .card.step .sum{font-style:normal;font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;color:#8e8e93;max-width:40%;text-align:right}
 .card.step .chev{flex:none;width:8px;height:8px;border-right:2px solid #8e8e93;border-bottom:2px solid #8e8e93;transform:rotate(45deg);margin:-3px 4px 0 2px;transition:transform .2s}
@@ -267,6 +267,7 @@ input,select,textarea{font-size:16px}
 .gc .gx.ko{background:#ff453a1f}
 .gc .cap{text-align:center;color:#ffd84d;font-weight:700;margin:10px 0 4px}
 .gshot{margin:10px 0 2px;padding:0;text-align:center}.gshot img{display:block;width:100%;max-width:230px;margin:0 auto;border-radius:16px;border:1px solid #333;background:#000}.gshot figcaption{margin-top:6px;font-size:12.5px;line-height:1.35;color:#ffd84d}
+.flogo{display:flex;justify-content:center;padding:6px 0 16px}.flogo svg{display:block;max-width:70%;height:auto}
 </style>
 
 <div id="app">
@@ -386,6 +387,11 @@ input,select,textarea{font-size:16px}
 <div id="panel" aria-hidden="true">
   <div class="sheet">
     <div class="ph"><b>Réglages</b><button id="pclose" class="btn pri">Terminé</button></div>
+    <div class="flogo" aria-label="Fatum, de Steeve Eléma"><svg viewBox="-10 -66 190 136" width="190" height="136" role="img"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc7a"/><stop offset="1" stop-color="#c8922a"/></linearGradient></defs>
+<g fill="none" stroke="url(#fg)" stroke-width="2.6" stroke-linecap="round"><path d="M104.73 -42.18 A21 21 0 1 1 95.5 -53.19"/><circle cx="85" cy="-35" r="14" stroke-width="1.4" opacity=".55"/></g>
+<path d="M85 -48 L88 -38 L98 -35 L88 -32 L85 -22 L82 -32 L72 -35 L82 -38 Z" fill="url(#fg)"/>
+<g fill="none" stroke="url(#fg)" stroke-width="5" stroke-linejoin="miter" stroke-linecap="butt"><path d="M2 40V2H26M2 21H22"/><path d="M34 40L48 2L62 40M39.5 27H56.5"/><path d="M68 2H96M82 2V40"/><path d="M104 2V28Q104 40 116 40Q128 40 128 28V2"/><path d="M136 40V2L154 28L172 2V40"/></g>
+<text x="85" y="64" text-anchor="middle" font-family="Montserrat,'Segoe UI',Roboto,system-ui,sans-serif" font-size="9.5" font-weight="600" letter-spacing="4.2" fill="#c9a24a">STEEVE ELÉMA</text></svg></div>
     <div class="helprow"><button id="hguide">📖 Mode d'emploi</button></div>
 
     <section class="card step" id="st1">
@@ -891,7 +897,9 @@ function nrm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]
 
 function setStep(id,closed){var c=$('#'+id);if(c)c.classList.toggle('closed',closed)}
 function setSum(n,t,done){var e=$('#sum'+n);if(e)e.textContent=t;var c=$('#st'+n);if(c)c.classList.toggle('done',!!done)}
-Array.prototype.forEach.call(document.querySelectorAll('.card.step h3'),function(h){h.addEventListener('click',function(){h.parentNode.classList.toggle('closed')})});
+var SEEN={};try{SEEN=JSON.parse(localStorage.getItem('liste-force-seen-steps')||'{}')||{}}catch(e){}
+Array.prototype.forEach.call(document.querySelectorAll('.card.step'),function(c){if(SEEN[c.id])c.classList.add('seen')});
+Array.prototype.forEach.call(document.querySelectorAll('.card.step h3'),function(h){h.addEventListener('click',function(){var c=h.parentNode;c.classList.toggle('closed');c.classList.add('seen');SEEN[c.id]=1;try{localStorage.setItem('liste-force-seen-steps',JSON.stringify(SEEN))}catch(e){}})});
 function syncPool(){
   var all=LIB||libDefault(),n=all.filter(function(t){return t.g}).length,arts=[];
   all.forEach(function(t){if(arts.indexOf(t.sub)<0)arts.push(t.sub)});
