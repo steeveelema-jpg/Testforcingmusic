@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Ma sélection</title>
+<title>Mon mix</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
@@ -173,7 +173,7 @@ svg{fill:currentColor;display:block}
 <div id="app">
   <div id="hdr">
     <div class="ic" id="back"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></div>
-    <h1 id="ttl">Mon mix</h1>
+    <h1 id="ttl">Mes musiques</h1>
     <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3z"/></svg></div>
     <div class="ic" id="star"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
     <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></div>
@@ -231,10 +231,10 @@ svg{fill:currentColor;display:block}
       <h3 data-t="st1"><i class="num">1</i><span class="tt">Charger les pochettes</span><em class="sum" id="sum1"></em><span class="chev"></span></h3>
       <div class="body">
       <p class="muted" id="gcount" style="margin-top:0"></p>
-      <div class="frow"><button class="btn pri" id="gimp">Importer des pochettes</button></div>
+      <div class="frow"><button class="btn pri" id="gimp">Importer des images</button><button class="btn pri" id="gzipb">Importer un fichier .zip</button></div>
       <p class="muted" id="gmsg"></p>
-      <p class="muted">Sélectionnez toutes vos images d'un coup, ou le fichier .zip des pochettes. Elles sont reconnues d'après leur nom (« Artiste - Titre ») et la même pochette sert à tous les titres d'un artiste. Pour une image non reconnue, l'app demande l'artiste et le titre.</p>
-      <input type="file" id="gfile" accept="image/*,.zip,application/zip,application/x-zip-compressed" multiple hidden>
+      <p class="muted">Touchez « Importer un fichier .zip » pour le fichier .zip des pochettes (le plus fiable), ou « Importer des images » pour choisir toutes vos images d'un coup. Elles sont reconnues d'après leur nom (« Artiste - Titre ») et la même pochette sert à tous les titres d'un artiste. Pour une image non reconnue, l'app demande l'artiste et le titre.</p>
+      <input type="file" id="gfile" multiple hidden>
       </div>
     </section>
 
@@ -323,7 +323,7 @@ obj:"Clé à molette|🔧|Outils\nMarteau|🔨|Outils\nTournevis|🪛|Outils\nSc
 };
 var CATS=[['music','Musique'],['film','Films'],['book','Livres'],['obj','Objets']];
 var ROW={music:68,film:88,book:88,obj:68};
-var TITLES={music:'Mon mix',film:'Ma watchlist',book:'Mes lectures',obj:'Ma liste'};
+var TITLES={music:'Mes musiques',film:'Ma watchlist',book:'Mes lectures',obj:'Ma liste'};
 var BASE={},PERM={};
 function shuffle(a,rnd){for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 CATS.forEach(function(c){
@@ -608,7 +608,7 @@ function fling(vs){
   over.forEach(function(v,key){if(key<lo||key>hi)over.delete(key)});
   var f=forced();
   if(f){over.set(idx,norm(f));
-    if(cat!=='obj'){for(var j=-N;j<=N;j++){if(j){var ob=obscure(cat,idx+j+hash(cat));ob.img=padImg(idx+j);over.set(idx+j,ob)}}}
+    if(cat!=='obj'){for(var j=-N;j<=N;j++){if(j){var ob=obscure(cat,idx+j+hash(cat));ob.img=padImg(idx+j);ob.tune=mod(idx+j,REAL.length||12);over.set(idx+j,ob)}}}
     pool.forEach(function(el){if(el._i!==null&&el._i>=idx-N&&el._i<=idx+N)el._i=null})}
   var eps=8/v0,k=v0*(1-eps)/D,T=Math.log(v0/8)/k,Ss=S0,t0=performance.now();
   function step(now){
@@ -806,7 +806,8 @@ $('#uok').addEventListener('click',function(){
   ucount++;saveLib();nextU();
 });
 $('#uskip').addEventListener('click',nextU);
-$('#gimp').addEventListener('click',function(){$('#gfile').click()});
+$('#gimp').addEventListener('click',function(){$('#gfile').setAttribute('accept','image/*');$('#gfile').click()});
+$('#gzipb').addEventListener('click',function(){$('#gfile').removeAttribute('accept');$('#gfile').click()});
 function unzip(buf){
   var dv=new DataView(buf),u8=new Uint8Array(buf),n=u8.length,eo=-1;
   for(var i=n-22;i>=Math.max(0,n-65557);i--){if(dv.getUint32(i,true)===0x06054b50){eo=i;break}}
@@ -828,7 +829,7 @@ function unzip(buf){
 }
 function expandFiles(files){
   return Promise.all(files.map(function(f){
-    if(/\.zip$/i.test(f.name)||f.type==='application/zip')return f.arrayBuffer().then(unzip).then(function(a){
+    if(/\.zip$/i.test(f.name)||/zip/i.test(f.type)||!/^image\//i.test(f.type))return f.arrayBuffer().then(function(buf){var h=new Uint8Array(buf.slice(0,2));return(h[0]===80&&h[1]===75)?unzip(buf):[]}).then(function(a){
       return a.filter(function(x){return /\.(jpe?g|png|webp|gif|bmp)$/i.test(x.name)&&!/(^|\/)a_verifier\//.test(x.name)}).map(function(x){return{name:x.name.split('/').pop(),blob:x.blob,zip:true}});
     });
     return[{name:f.name,blob:f}];

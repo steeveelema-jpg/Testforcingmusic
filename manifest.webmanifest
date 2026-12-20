@@ -1,6 +1,6 @@
 {
-  "name": "Ma sélection",
-  "short_name": "Ma sélection",
+  "name": "Mon mix",
+  "short_name": "Mon mix",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

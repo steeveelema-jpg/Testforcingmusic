@@ -1,4 +1,4 @@
-# Ma sélection
+# Mon mix
 
 Application web mobile en un seul fichier (`index.html`) : une liste de musique qui défile librement et s'arrête sur un titre choisi à l'avance. Aucun serveur, aucune dépendance, tout est dans le fichier.
 
