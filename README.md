@@ -5,13 +5,13 @@ Application web mobile en un seul fichier (`index.html`) : une liste de musique 
 ## Mettre en ligne avec GitHub Pages
 
 1. Créez un dépôt sur github.com (bouton « New repository »), par exemple `ma-selection`.
-2. Envoyez-y les fichiers de ce dossier : `index.html`, `README.md` et `.nojekyll`.
+2. Envoyez-y tous les fichiers de ce dossier : `index.html`, `manifest.webmanifest`, `sw.js`, les 3 images `icon-*.png`, `README.md` et `.nojekyll`.
    - Sur le site : « Add file » puis « Upload files », puis « Commit changes ».
 3. Dans le dépôt : « Settings » puis « Pages ».
 4. Sous « Build and deployment », choisissez « Deploy from a branch », la branche `main` et le dossier `/ (root)`, puis « Save ».
 5. Au bout d'une minute, l'adresse apparaît en haut de la page : `https://VOTRE-NOM.github.io/ma-selection/`.
 
-Sur le téléphone, ouvrez cette adresse dans Chrome, puis menu ⋮ et « Ajouter à l'écran d'accueil » pour l'ouvrir comme une application.
+Sur le téléphone, ouvrez cette adresse dans Chrome, puis menu ⋮ et « Installer l'application » : elle s'ouvre alors en plein écran, sans barre d'adresse. Si seul « Créer un raccourci » apparaît, rechargez la page une fois puis réessayez.
 
 ## Utilisation
 
