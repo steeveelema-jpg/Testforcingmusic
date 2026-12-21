@@ -145,12 +145,14 @@ svg{fill:currentColor;display:block}
 .bell{position:relative;width:44px;height:44px;display:grid;place-items:center}
 .bell i{position:absolute;top:2px;right:0;min-width:20px;height:20px;border-radius:10px;background:#e8264a;font-style:normal;font-size:12px;font-weight:700;display:grid;place-items:center}
 .avatar{width:36px;height:36px;border-radius:50%;margin-left:4px;background:conic-gradient(from 40deg,#c0392b,#e9c46a,#8e5a3a,#d4552f,#c0392b)}
-.chips{display:flex;gap:10px;padding:14px 16px;overflow:hidden;white-space:nowrap}
+.chips{display:flex;gap:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.chips::-webkit-scrollbar,.hs::-webkit-scrollbar,#igs::-webkit-scrollbar{display:none}.chips span{flex:none}
 .chips span{padding:13px 20px;border-radius:12px;background:#212121;font-size:18px;font-weight:500}
 .sech{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 12px}
 .sech h2{margin:0;font-size:30px;letter-spacing:-.4px}
 .btnl{padding:9px 16px;border:1px solid #777;border-radius:20px;font-size:16px;font-weight:500}
-.car{position:relative;margin:0 0 0 8px;overflow:hidden}
+.car{position:relative;margin:0 0 0 8px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.car .pg{flex:none;width:calc(100% - 30px);scroll-snap-align:start}.car .pg .ir{margin-right:6px}.car .pg:last-child{margin-right:30px}
+#igs{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:84px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hs{display:flex;gap:14px;overflow-x:auto;padding:0 16px;scrollbar-width:none}.hc{flex:none;width:150px}.hc .cov{width:150px;height:150px;border-radius:8px}.hc .t{margin-top:8px;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hc .s{font-size:13px;color:#9a9a9a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ir{display:flex;align-items:center;gap:14px;height:68px;padding:0 6px 0 14px;margin-right:36px;border-radius:14px}
 .ir.f{background:#212121}
 .ir .cov{width:56px;height:56px}
@@ -393,6 +395,7 @@ input,select,textarea{font-size:16px}
   <div id="intro">
     <div id="introHot"></div>
     <div id="introGen">
+      <div id="igs">
       <div class="ihdr">
         <div class="logo" id="logo"><span class="lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><rect x="3" y="9" width="3.4" height="9" rx="1.7"/><rect x="8.8" y="4" width="3.4" height="16" rx="1.7"/><rect x="14.6" y="7" width="3.4" height="11" rx="1.7"/><rect x="20" y="11" width="2" height="5" rx="1"/></svg></span>Musique</div>
         <div class="isp"></div>
@@ -406,6 +409,11 @@ input,select,textarea{font-size:16px}
       <div class="promo">
         <div class="pl"><span>Personnalisez vos recommandations</span><span class="arw"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span></div>
         <div class="pr"><span class="pill" style="left:8px;top:10px">Plus d'indé</span><span class="pill" style="left:102px;top:10px">Plus d'énergie</span><span class="ask">✦ Demandez</span><span class="pill" style="left:6px;bottom:10px">Moins mainstream</span><span class="pill" style="left:150px;bottom:10px">Plus de calme</span></div>
+      </div>
+      <div class="sech" style="margin-top:14px"><h2>Écoutés récemment</h2></div>
+      <div class="hs" id="hs1"></div>
+      <div class="sech" style="margin-top:10px"><h2>Albums pour vous</h2></div>
+      <div class="hs" id="hs2"></div>
       </div>
       <div class="imini" id="imini"></div>
     </div>
@@ -1298,12 +1306,16 @@ var intro=$('#intro');
 function buildIntro(){
   var data=[[101,'310 k vues',0],[102,'9 k vues',1],[103,'1,4 M vues',0],[104,'2,3 M vues',0]];
   var car=$('#car'),peek='<div class="peek">';
-  car.innerHTML=data.map(function(d,i){
+  var pk0='';car.innerHTML=data.map(function(d,i){
     var it=obscure('music',d[0]);it.img=padImg(i);
     var ck=d[2]?'<span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="#000"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span>':'';
-    var pk=obscure('music',d[0]+40);pk.img=padImg(i+4);peek+=cover(pk);
+    
     return '<div class="ir'+(i===0?' f':'')+'">'+cover(it)+'<div class="txt"><div class="t">'+esc(it.title)+'</div><div class="s">'+ck+'<span>'+esc(it.sub)+' • '+d[1]+'</span></div></div>'+KEBAB+'</div>';
-  }).join('')+peek+'</div>';
+  }).join('');
+  var p2=[[201,'820 k vues'],[202,'45 k vues'],[203,'3,1 M vues'],[204,'12 k vues']].map(function(d,i){var it=obscure('music',d[0]);it.img=padImg(i+4);return '<div class="ir">'+cover(it)+'<div class="txt"><div class="t">'+esc(it.title)+'</div><div class="s"><span>'+esc(it.sub)+' • '+d[1]+'</span></div></div>'+KEBAB+'</div>'}).join('');
+  car.innerHTML='<div class="pg">'+car.innerHTML+'</div><div class="pg">'+p2+'</div>';
+  function hs(id,base,off){$(id).innerHTML=[0,1,2,3,4,5].map(function(i){var it=obscure('music',base+i);it.img=padImg(off+i);return '<div class="hc">'+cover(it)+'<div class="t">'+esc(it.title)+'</div><div class="s">'+esc(it.sub)+'</div></div>'}).join('')}
+  hs('#hs1',300,2);hs('#hs2',400,8);
   var m=obscure('music',777);m.img=padImg(9);
   $('#imini').innerHTML=cover(m)+'<div class="txt"><div class="t">'+esc(m.title)+'</div><div class="s">'+esc(m.sub)+'</div></div><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 }
