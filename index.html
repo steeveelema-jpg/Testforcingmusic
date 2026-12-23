@@ -700,6 +700,37 @@ input.sw:checked::after{transform:translateX(20px)}
 #app.st-dee #spohd h1{letter-spacing:-1.8px;font-weight:800}
 #app.st-dee .ovp{background:#000;bottom:calc(138px + env(safe-area-inset-bottom))}
 #app.st-dee #srch.kbo{bottom:calc(64px + 240px + env(safe-area-inset-bottom))}
+#app.st-dee{background:#000}
+#app.st-dee #hdr{position:relative;height:calc(50px + env(safe-area-inset-top));border-bottom:0;background:#000;z-index:3}
+#app.st-dee #hdr #star{display:none}
+#app.st-dee #hdr .ic:nth-of-type(2)>svg:not(.dca){display:none}.ic .dca{display:none}#app.st-dee #hdr .ic .dca{display:block;width:24px;height:24px;fill:none!important}
+#app.st-dee #hdr .ic:nth-of-type(2){margin-left:auto}
+#app.st-dee #hdr #dots{margin-left:0;margin-right:46px}#app.st-dee #hdr #dots svg{transform:rotate(90deg)}
+#app.st-dee #ttl{position:absolute;left:52px;right:120px;top:env(safe-area-inset-top);height:50px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font-size:15px;font-weight:600;text-align:center;pointer-events:auto;line-height:1.2}
+#app.st-dee #ttl::after{content:"par moi";font-size:12.5px;font-weight:400;color:#a9a6b3}
+#app.st-dee #list{overflow:visible;background:#000}
+#app.st-dee #rows{clip-path:inset(0)}
+#app.st-dee .row{gap:14px;padding:0 6px 0 16px}
+#app.st-dee .row .cov.music{width:52px;height:52px;border-radius:5px}
+#app.st-dee .row .t{font-size:17px;font-weight:500;color:#fff}
+#app.st-dee .row.pl .t{color:#a96bff}
+#app.st-dee .row .s{font-size:15px;color:#a9a6b3;margin-top:1px;gap:6px}
+#app.st-dee .row .ex{width:16px;height:16px;border-radius:3px;background:#a9a6b3;color:#000;font-size:11px}
+#app.st-dee .row.pl,#app.st-dee .row.hl{background:transparent}
+#app.st-dee .row .kb{width:36px;color:#fff}
+#app.st-dee .row .kb svg{width:22px;height:22px;fill:#fff;transform:rotate(90deg)}
+#app.st-dee #fab{right:12px;top:-40px;bottom:auto;width:30px;height:30px;background:#a238ff;color:#fff;box-shadow:none;z-index:4}
+#app.st-dee #fab svg{width:26px;height:26px}
+#app.st-dee #mini{left:8px;right:8px;bottom:8px;height:58px;border-radius:14px;background:#8b0000;gap:12px;padding:0 14px 0 6px;overflow:hidden;z-index:3}
+#app.st-dee #mini .cov{display:none}
+#app.st-dee #mini .mp{order:-1;width:44px}
+#app.st-dee #mini .t{font-size:16px;font-weight:600}
+#app.st-dee #mini .s{font-size:14px;color:#f0c8c8}
+#app.st-dee #mini svg.dh{fill:#fff;width:30px;height:30px}
+#app.st-dee #mini .pg{display:none}
+#fab .dsh,#back .dbk{display:none}
+#app.st-dee #fab>svg:not(.dsh){display:none}#app.st-dee #fab .dsh{display:block;width:18px;height:18px}
+#app.st-dee #back>svg:not(.dbk){display:none}#app.st-dee #back .dbk{display:block;fill:none;width:26px;height:26px}
 #app.st-dee .sbar{position:sticky;top:0;z-index:3;background:#000;padding:4px 14px 12px}
 #app.st-dee .spill{height:46px;border-radius:23px;background:#27252d;gap:12px;padding:0 54px 0 14px}
 #app.st-dee .spill .sb{width:30px}
@@ -741,15 +772,15 @@ input.sw:checked::after{transform:translateX(20px)}
 
 <div id="app">
   <div id="hdr">
-    <div class="ic" id="back"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></div>
+    <div class="ic" id="back"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><svg class="dbk" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></div>
     <h1 id="ttl"></h1>
-    <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3z"/></svg></div>
+    <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3z"/></svg><svg class="dca" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18a3 3 0 013 3M3 14a7 7 0 017 7M3 10a11 11 0 0111 11"/><path d="M3 6V4h18v16h-6"/></svg></div>
     <div class="ic" id="star"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
     <div class="ic" id="dots"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></div>
   </div>
   <div id="list">
     <div id="rows"></div>
-    <button id="fab" aria-label="Lecture"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+    <button id="fab" aria-label="Lecture"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="dsh" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c5 0 7 12 12 12h3M3 18h3c1.5 0 2.7-.8 3.7-2M14 8c1-1.2 2.3-2 4-2h3M18 3l3 3-3 3M18 15l3 3-3 3"/></svg></button>
     <div id="mini"></div>
   </div>
   <div id="intro">
@@ -1127,7 +1158,7 @@ function cover(it){
   return '<div class="cov '+cat+'">'+a+'</div>';
 }
 function subline(it){
-  if(cat==='music'&&istyle==='spo'){var e0=hash(it.title)%4===0?'<i class="ex">E</i>':'';return e0+'<span>'+esc(it.sub)+'</span>'}
+  if(cat==='music'&&(istyle==='spo'||istyle==='dee')){var e0=hash(it.title)%4===0?'<i class="ex">E</i>':'';return e0+'<span>'+esc(it.sub)+'</span>'}
   if(cat==='music'){var e=hash(it.title)%4===0?'<i class="ex">E</i>':'';return e+'<span>'+esc(it.sub)+' • '+esc(it.extra||dur(it.title))+'</span>'}
   return '<span>'+esc(it.sub||'')+'</span>';
 }
@@ -1284,7 +1315,7 @@ function fillMini(it){
   mini.dataset.fid=fid;
   var on=!!(fid&&curFid===fid&&!au.paused);
   mini.innerHTML=cover(it)+'<div class="txt"><div class="t">'+esc(it.title)+'</div><div class="s">'+esc(it.sub||'')+'</div></div>'
-   +(istyle==='spo'?'<svg class="sx" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2.5" y="5" width="10" height="14" rx="2"/><rect x="14" y="8" width="7.5" height="12" rx="2"/><circle cx="17.75" cy="15" r="1.8" fill="#fff" stroke="none"/></svg><svg class="sx" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v9M7.5 12h9" stroke-linecap="round"/></svg>':'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M1 18v3h3c0-1.66-1.34-3-3-3zm0-4v2c2.76 0 5 2.24 5 5h2c0-3.87-3.13-7-7-7zm0-4v2c4.97 0 9 4.03 9 9h2c0-6.08-4.93-11-11-11zm20-7H3c-1.1 0-2 .9-2 2v3h2V5h18v14h-7v2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>')
+   +(istyle==='spo'?'<svg class="sx" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2.5" y="5" width="10" height="14" rx="2"/><rect x="14" y="8" width="7.5" height="12" rx="2"/><circle cx="17.75" cy="15" r="1.8" fill="#fff" stroke="none"/></svg><svg class="sx" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v9M7.5 12h9" stroke-linecap="round"/></svg>':(istyle==='dee'?'<svg class="dh" width="30" height="30" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg><svg class="dh" width="30" height="30" viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM17 5h2.5v14H17z"/></svg>':'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M1 18v3h3c0-1.66-1.34-3-3-3zm0-4v2c2.76 0 5 2.24 5 5h2c0-3.87-3.13-7-7-7zm0-4v2c4.97 0 9 4.03 9 9h2c0-6.08-4.93-11-11-11zm20-7H3c-1.1 0-2 .9-2 2v3h2V5h18v14h-7v2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>'))
    +'<button class="mp" aria-label="Lecture"><svg width="34" height="34" viewBox="0 0 24 24">'+(on?PAUSE:PLAY)+'</svg></button><div class="pg" style="width:'+(fid&&AUD[fid]?(curFid===fid&&au.duration?au.currentTime/au.duration*100:0):4)+'%"></div>';
 }
 function showResult(idx){}
@@ -2186,7 +2217,7 @@ sm.addEventListener('contextmenu',function(e){e.preventDefault()});
   ap();
 })();
 /* ---------- Version et mises à jour ---------- */
-var APP_VER='2.3',APP_NAME='Fatum';
+var APP_VER='2.5',APP_NAME='Fatum';
 (function(){
   $('#verline').textContent='Version '+APP_VER+' · '+APP_NAME;
   if(location.protocol!=='https:')return;
