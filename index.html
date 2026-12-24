@@ -306,20 +306,20 @@ input,select,textarea{font-size:16px}
 .sresrow .tx{flex:1;min-width:0;margin-left:14px}
 .sempty{padding:40px 16px;color:#999;text-align:center}
 #mgrey{margin-top:18px;color:#d6d6d6;font-size:12px;line-height:1.6;min-height:60px}
-.lhdr{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 14px 8px 16px}
-.lhdr h1{flex:1;margin:0;font-size:29px;font-weight:700;color:#fff}
-.lhdr .li{display:grid;place-items:center;width:44px;height:44px}.lhdr .li svg{fill:#fff}
-.lav{width:40px;height:40px;border-radius:50%;background:conic-gradient(from 40deg,#c0392b,#e8c468,#7b3f8f,#c0392b)}
-.lchips{display:flex;gap:10px;padding:10px 16px;overflow-x:auto}
-.lchips span{flex:none;background:#1c1c1e;color:#fff;border-radius:14px;padding:11px 16px;font-size:16px;font-weight:600}
-.lsort{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px;color:#bbb;font-size:15.5px}
-.lrow{display:flex;align-items:center;gap:16px;padding:8px 16px}
-.lrow .lc{flex:none;width:78px;height:78px;border-radius:4px;overflow:hidden;display:grid;place-items:center;background-size:cover}
+.lhdr{display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 14px 4px 16px}
+.lhdr h1{flex:1;margin:0;font-size:22px;letter-spacing:-.4px;font-weight:700;color:#fff}
+.lhdr .li{display:grid;place-items:center;width:40px;height:40px}.lhdr .li svg{fill:#fff;width:22px;height:22px}
+.lhdr .lav{flex:none;width:32px;height:32px;margin:0 0 0 4px;border-radius:50%;background-size:cover;background-position:center;background:conic-gradient(from 40deg,#c0392b,#e8c468,#7b3f8f,#c0392b)}
+.lchips{display:flex;gap:8px;padding:8px 16px;overflow-x:auto;scrollbar-width:none}.lchips::-webkit-scrollbar{display:none}
+.lchips span{flex:none;background:#1c1c1e;color:#fff;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
+.lsort{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 4px;color:#bbb;font-size:14px}.lsort svg{width:22px;height:22px}
+.lrow{display:flex;align-items:center;gap:14px;padding:6px 16px}
+.lrow .lc{flex:none;width:56px;height:56px;border-radius:4px;overflow:hidden;display:grid;place-items:center;background-size:cover}
 .lrow .lc .cov{width:100%;height:100%;border-radius:0}
 .lrow.art .lc{border-radius:50%}
 .lrow .lt{flex:1;min-width:0}
-.lrow .lt b{display:block;font-size:17.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lrow .lt i{display:block;font-style:normal;font-size:15.5px;color:#aaa;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .lt b{display:block;font-size:16px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .lt i{display:block;font-style:normal;font-size:14px;color:#aaa;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lrow .lk{flex:none;width:30px;display:grid;place-items:center}.lrow .lk svg{fill:#fff}
 .lcol{display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%}
 .lcol i{background-size:cover;background-position:center}
@@ -666,6 +666,7 @@ input.sw:checked::after{transform:translateX(20px)}
 .dl-sh>svg{fill:#a238ff!important;flex:none}.dl-sh em{display:flex;align-items:center}.dl-sh em svg{fill:none!important;stroke:#fff;stroke-width:2;stroke-linecap:round}
 .dl-top .hh svg{fill:#a238ff!important}.dl-top .pl svg{fill:#fff}
 .dl-l .im{overflow:hidden}.dl-l .im .cov{width:100%;height:100%;border-radius:0}
+#app:not(.st-spo):not(.st-dee) #fab{display:none}
 #app.st-spo .ovp{background:#121212;bottom:calc(124px + env(safe-area-inset-bottom))}
 #app.st-spo #srch.kbo{bottom:calc(64px + 240px + env(safe-area-inset-bottom))}
 #app.st-spo .sbar{position:sticky;top:0;z-index:3;background:#121212;padding:6px 14px 12px}
@@ -818,7 +819,7 @@ input.sw:checked::after{transform:translateX(20px)}
     <div id="srec"></div><div id="sres"></div>
   </div>
   <div id="libp" class="ovp">
-    <div class="lhdr"><h1>Bibliothèque</h1><span class="li" id="lhist"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M13 3a9 9 0 00-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0013 21a9 9 0 000-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></span><span class="li" id="lsrch"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span><span class="li"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span><span class="lav"></span></div>
+    <div class="lhdr"><h1>Bibliothèque</h1><span class="li" id="lhist"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M13 3a9 9 0 00-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0013 21a9 9 0 000-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></span><span class="li" id="lsrch"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span><span class="li"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span><span class="lav avatar"></span></div>
     <div class="lchips"><span>Téléchargés</span><span>Playlists</span><span>Podcasts</span><span>Titres</span><span>Albums</span><span>Artistes</span></div>
     <div class="lsort"><span>Activité récente ⌄</span><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h8v8h-8zm2 2v4h4v-4z"/></svg></div>
     <div id="llist"></div>
@@ -2217,7 +2218,7 @@ sm.addEventListener('contextmenu',function(e){e.preventDefault()});
   ap();
 })();
 /* ---------- Version et mises à jour ---------- */
-var APP_VER='2.5',APP_NAME='Fatum';
+var APP_VER='2.8',APP_NAME='Fatum';
 (function(){
   $('#verline').textContent='Version '+APP_VER+' · '+APP_NAME;
   if(location.protocol!=='https:')return;
