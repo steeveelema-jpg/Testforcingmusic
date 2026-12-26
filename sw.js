@@ -1,6 +1,6 @@
 /* Pour annoncer une mise à jour, changer la ligne suivante : numéro|nom|résumé */
-var UPDATE='2.8|Fatum|YouTube Music : retour à l\'ancienne liste, bouton play retiré.';
-var C='mon-mix-v83',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
+var UPDATE='2.9|Fatum|Appui long sur la photo de profil : affiche le titre forcé 2 secondes.';
+var C='mon-mix-v85',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
